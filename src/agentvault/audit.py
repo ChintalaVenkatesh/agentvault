@@ -26,6 +26,7 @@ class AuditLogger:
     ) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         event: dict[str, Any] = {
+            "event_type": "command",
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "pid": os.getpid(),
             "cwd": str(request.cwd),
@@ -36,6 +37,12 @@ class AuditLogger:
             "exit_code": exit_code,
             "execution_ms": execution_ms,
         }
+        self.write_event(event)
+
+    def write_event(self, event: dict[str, Any]) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        event.setdefault("timestamp", datetime.now(timezone.utc).isoformat())
+        event.setdefault("pid", os.getpid())
         with self.path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(event, sort_keys=True) + "\n")
 
@@ -44,4 +51,3 @@ class AuditLogger:
             return []
         lines = self.path.read_text(encoding="utf-8").splitlines()[-limit:]
         return [json.loads(line) for line in lines if line.strip()]
-

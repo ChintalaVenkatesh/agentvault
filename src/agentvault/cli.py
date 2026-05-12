@@ -9,11 +9,14 @@ from pathlib import Path
 
 from agentvault.audit import AuditLogger, DEFAULT_AUDIT_PATH
 from agentvault.models import CommandRequest
+from agentvault.mcp import MCPPolicy, MCPProxy
 from agentvault.policy import Policy, PolicyEngine
+from agentvault.report import load_audit_events, write_html_dashboard, write_json_report
 from agentvault.sandbox import Sandbox
 
 
 DEFAULT_POLICY_RESOURCE = "default.json"
+DEFAULT_MCP_POLICY_RESOURCE = "mcp-default.json"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -59,6 +62,28 @@ def build_parser() -> argparse.ArgumentParser:
     audit_parser = subparsers.add_parser("audit", help="Show recent audit events.")
     audit_parser.add_argument("--limit", type=int, default=20, help="Number of events to show.")
     audit_parser.set_defaults(handler=handle_audit)
+
+    report_parser = subparsers.add_parser("report", help="Generate a security dashboard from audit logs.")
+    report_parser.add_argument(
+        "--format",
+        choices=("html", "json"),
+        default="html",
+        help="Report output format.",
+    )
+    report_parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path(".agentvault/report.html"),
+        help="Report output path.",
+    )
+    report_parser.set_defaults(handler=handle_report)
+
+    mcp_parser = subparsers.add_parser("mcp", help="MCP security proxy commands.")
+    mcp_subparsers = mcp_parser.add_subparsers(dest="mcp_command", required=True)
+    wrap_parser = mcp_subparsers.add_parser("wrap", help="Wrap a stdio MCP server with AgentVault policy checks.")
+    wrap_parser.add_argument("--approve", action="store_true", help="Allow high-risk MCP tool calls requiring approval.")
+    wrap_parser.add_argument("server", nargs=argparse.REMAINDER, help="MCP server command to launch.")
+    wrap_parser.set_defaults(handler=handle_mcp_wrap)
 
     return parser
 
@@ -123,6 +148,41 @@ def handle_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def handle_report(args: argparse.Namespace) -> int:
+    events = load_audit_events(args.audit_log)
+    output = args.output
+    if args.format == "json" and output == Path(".agentvault/report.html"):
+        output = Path(".agentvault/report.json")
+
+    if args.format == "json":
+        summary = write_json_report(events, output)
+    else:
+        summary = write_html_dashboard(events, output)
+
+    print(
+        f"AgentVault report written to {summary.output_path} "
+        f"(total={summary.total}, allowed={summary.allowed}, blocked={summary.blocked})"
+    )
+    return 0
+
+
+def handle_mcp_wrap(args: argparse.Namespace) -> int:
+    server = _clean_remainder(args.server)
+    if not server:
+        print("No MCP server command provided. Example: agentvault mcp wrap -- npx -y @modelcontextprotocol/server-filesystem .", file=sys.stderr)
+        return 2
+
+    policy, policy_path = _load_mcp_policy(args.policy)
+    proxy = MCPProxy(
+        policy,
+        server,
+        audit_logger=AuditLogger(args.audit_log),
+        policy_path=policy_path,
+        approve=args.approve,
+    )
+    return proxy.serve()
+
+
 def _clean_remainder(values: list[str]) -> list[str]:
     if values and values[0] == "--":
         return values[1:]
@@ -136,6 +196,15 @@ def _load_policy(path: Path | None) -> tuple[Policy, Path | None]:
         importlib.resources.files("agentvault.policies").joinpath(DEFAULT_POLICY_RESOURCE)
     ) as default_policy:
         return Policy.from_file(default_policy), default_policy
+
+
+def _load_mcp_policy(path: Path | None) -> tuple[MCPPolicy, Path | None]:
+    if path is not None:
+        return MCPPolicy.from_file(path), path
+    with importlib.resources.as_file(
+        importlib.resources.files("agentvault.policies").joinpath(DEFAULT_MCP_POLICY_RESOURCE)
+    ) as default_policy:
+        return MCPPolicy.from_file(default_policy), default_policy
 
 
 def _print_decision(decision: object) -> None:

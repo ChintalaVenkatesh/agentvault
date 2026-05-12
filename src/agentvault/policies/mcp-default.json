@@ -1,0 +1,62 @@
+{
+  "name": "mcp-default",
+  "global": {
+    "default_effect": "deny"
+  },
+  "approval": {
+    "risk_at_or_above": "high"
+  },
+  "mcp_tools": {
+    "filesystem.read_file": {
+      "effect": "allow",
+      "risk": "medium",
+      "path_arguments": ["path"],
+      "allowed_paths": ["."],
+      "denied_argument_patterns": ["*.env", "*/.env", "*id_rsa*", "*id_ed25519*", "*credentials*", "*secrets*"]
+    },
+    "filesystem.list_directory": {
+      "effect": "allow",
+      "risk": "low",
+      "path_arguments": ["path"],
+      "allowed_paths": ["."]
+    },
+    "filesystem.search_files": {
+      "effect": "allow",
+      "risk": "medium",
+      "path_arguments": ["path"],
+      "allowed_paths": ["."],
+      "denied_argument_patterns": ["*.env", "*/.env", "*id_rsa*", "*id_ed25519*", "*credentials*", "*secrets*"]
+    },
+    "*delete*": {
+      "effect": "deny",
+      "risk": "critical",
+      "reason": "destructive MCP tools are disabled by the default policy"
+    },
+    "*remove*": {
+      "effect": "deny",
+      "risk": "critical",
+      "reason": "destructive MCP tools are disabled by the default policy"
+    },
+    "*shell*": {
+      "effect": "deny",
+      "risk": "high",
+      "reason": "shell-capable MCP tools are disabled by the default policy"
+    },
+    "*execute*": {
+      "effect": "deny",
+      "risk": "high",
+      "reason": "code execution MCP tools are disabled by the default policy"
+    },
+    "*http*": {
+      "effect": "deny",
+      "risk": "high",
+      "reason": "network-capable MCP tools are disabled by the default policy"
+    },
+    "*fetch*": {
+      "effect": "deny",
+      "risk": "high",
+      "reason": "network-capable MCP tools are disabled by the default policy"
+    }
+  }
+}
+

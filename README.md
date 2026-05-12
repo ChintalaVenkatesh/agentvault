@@ -154,6 +154,8 @@ agentvault init
 agentvault explain -- <command> [args...]
 agentvault run -- <command> [args...]
 agentvault audit --limit 20
+agentvault report --output .agentvault/report.html
+agentvault mcp wrap -- <mcp-server-command>
 ```
 
 Use a custom policy:
@@ -167,6 +169,52 @@ Use a custom audit log:
 ```bash
 agentvault --audit-log .agentvault/demo.jsonl run -- ls
 ```
+
+## MCP Wrapper Mode
+
+AgentVault can also wrap a stdio MCP server and enforce policy before `tools/call` reaches the real server.
+
+```text
+MCP Client -> AgentVault MCP Proxy -> MCP Server
+```
+
+Run a server through the proxy:
+
+```bash
+agentvault mcp wrap -- python3 examples/fake_mcp_server.py
+```
+
+Use the bundled MCP policy:
+
+```bash
+agentvault --policy policies/mcp-default.json mcp wrap -- python3 examples/fake_mcp_server.py
+```
+
+What it adds beyond basic MCP tool availability:
+
+- Deny-by-default MCP tool calls.
+- Wildcard policies like `*delete*`, `*shell*`, and `*fetch*`.
+- Argument-level checks for paths, secrets, and shell tokens.
+- JSON-RPC error responses when a tool call is blocked.
+- Audit events with `event_type=mcp_tool_call`.
+
+See [docs/mcp-wrapper.md](docs/mcp-wrapper.md).
+
+## Security Report Dashboard
+
+Generate a local HTML dashboard from the audit log:
+
+```bash
+agentvault report --output .agentvault/report.html
+```
+
+Generate machine-readable JSON:
+
+```bash
+agentvault report --format json --output .agentvault/report.json
+```
+
+The dashboard shows total actions, allowed vs blocked calls, risk distribution, top targets, block reasons, and recent command/MCP events.
 
 ## Audit Event
 
