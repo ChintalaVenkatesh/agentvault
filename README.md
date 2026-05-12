@@ -238,15 +238,3 @@ Each event is JSONL:
 }
 ```
 
-## Roadmap
-
-- Python SDK decorator for securing agent tool functions.
-- HTTP gateway mode for non-Python agents.
-- MCP server wrapper for securing MCP tools.
-- Policy templates for coding agents, browser agents, and data-analysis agents.
-- TUI review queue for human approval.
-- OpenTelemetry export for agent traces.
-
-## Resume Bullet
-
-Built AgentVault, a framework-agnostic security sandbox for AI agents that intercepts local tool calls, enforces deny-by-default command policies, scores risky actions, blocks prompt-injection-driven command misuse, and records auditable JSONL traces.
