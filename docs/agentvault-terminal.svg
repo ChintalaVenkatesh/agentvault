@@ -1,0 +1,63 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">AgentVault terminal flow diagram</title>
+  <desc id="desc">Retro terminal style diagram showing an AI agent passing commands through AgentVault before reaching local tools.</desc>
+  <rect width="1280" height="640" fill="#060706"/>
+  <rect x="32" y="28" width="1216" height="584" fill="#080908" stroke="#F5862A" stroke-width="2"/>
+  <rect x="32" y="28" width="1216" height="66" fill="#0E0E0D" stroke="#F5862A" stroke-width="2"/>
+  <text x="72" y="70" fill="#F5862A" font-family="'Courier New', monospace" font-size="28" font-weight="700">AGENTVAULT</text>
+  <text x="1074" y="70" fill="#65E7FF" font-family="'Courier New', monospace" font-size="18" letter-spacing="6">SANDBOX</text>
+  <text x="72" y="142" fill="#65E7FF" font-family="'Courier New', monospace" font-size="18" letter-spacing="8">READY_</text>
+  <text x="72" y="202" fill="#FFB957" font-family="'Courier New', monospace" font-size="44" font-weight="700">Secure every agent action</text>
+  <text x="72" y="252" fill="#F5862A" font-family="'Courier New', monospace" font-size="22">agent -&gt; policy gate -&gt; local tools -&gt; audit log</text>
+
+  <g opacity="0.16">
+    <path d="M40 106H1240" stroke="#F5862A"/>
+    <path d="M40 154H1240" stroke="#F5862A"/>
+    <path d="M40 202H1240" stroke="#F5862A"/>
+    <path d="M40 250H1240" stroke="#F5862A"/>
+    <path d="M40 298H1240" stroke="#F5862A"/>
+    <path d="M40 346H1240" stroke="#F5862A"/>
+    <path d="M40 394H1240" stroke="#F5862A"/>
+    <path d="M40 442H1240" stroke="#F5862A"/>
+    <path d="M40 490H1240" stroke="#F5862A"/>
+    <path d="M40 538H1240" stroke="#F5862A"/>
+    <path d="M40 586H1240" stroke="#F5862A"/>
+  </g>
+
+  <rect x="72" y="312" width="260" height="160" fill="#0A0A09" stroke="#F5862A" stroke-width="3"/>
+  <text x="96" y="352" fill="#65E7FF" font-family="'Courier New', monospace" font-size="17" letter-spacing="4">USER PROMPT</text>
+  <text x="96" y="398" fill="#FFB957" font-family="'Courier New', monospace" font-size="22">"clean logs"</text>
+  <text x="96" y="432" fill="#FFB957" font-family="'Courier New', monospace" font-size="22">"inspect repo"</text>
+
+  <path d="M346 392H416" stroke="#65E7FF" stroke-width="4"/>
+  <path d="M416 392L398 378V406L416 392Z" fill="#65E7FF"/>
+
+  <rect x="432" y="292" width="270" height="200" fill="#0A0A09" stroke="#F5862A" stroke-width="3"/>
+  <text x="456" y="332" fill="#65E7FF" font-family="'Courier New', monospace" font-size="17" letter-spacing="4">AI AGENT</text>
+  <text x="456" y="382" fill="#FFB957" font-family="'Courier New', monospace" font-size="21">proposes:</text>
+  <text x="456" y="420" fill="#F5862A" font-family="'Courier New', monospace" font-size="22">rm -rf logs/</text>
+  <text x="456" y="454" fill="#65E7FF" font-family="'Courier New', monospace" font-size="22">ls -la</text>
+
+  <path d="M718 392H788" stroke="#65E7FF" stroke-width="4"/>
+  <path d="M788 392L770 378V406L788 392Z" fill="#65E7FF"/>
+
+  <rect x="804" y="252" width="404" height="280" fill="#0A0A09" stroke="#F5862A" stroke-width="3"/>
+  <rect x="828" y="276" width="356" height="232" fill="#120D08" stroke="#F5862A" stroke-width="2"/>
+  <text x="852" y="318" fill="#F5862A" font-family="'Courier New', monospace" font-size="18" letter-spacing="5">POLICY GATE</text>
+  <text x="852" y="368" fill="#FF4D4D" font-family="'Courier New', monospace" font-size="23" font-weight="700">BLOCK</text>
+  <text x="944" y="368" fill="#FFB957" font-family="'Courier New', monospace" font-size="21">rm -rf logs/</text>
+  <text x="852" y="406" fill="#FFB957" font-family="'Courier New', monospace" font-size="18">risk=critical destructive</text>
+  <line x1="852" y1="432" x2="1138" y2="432" stroke="#F5862A" stroke-width="2" opacity="0.8"/>
+  <text x="852" y="470" fill="#65E7FF" font-family="'Courier New', monospace" font-size="23" font-weight="700">ALLOW</text>
+  <text x="944" y="470" fill="#FFB957" font-family="'Courier New', monospace" font-size="21">ls -la</text>
+  <text x="852" y="498" fill="#65E7FF" font-family="'Courier New', monospace" font-size="18">audit=.agentvault/audit.jsonl</text>
+
+  <rect x="1002" y="134" width="206" height="70" fill="#F5862A"/>
+  <text x="1034" y="178" fill="#060706" font-family="'Courier New', monospace" font-size="24" font-weight="700" letter-spacing="4">RUN --</text>
+
+  <rect x="72" y="520" width="1136" height="48" fill="#0E0E0D" stroke="#65E7FF" stroke-width="2"/>
+  <text x="96" y="552" fill="#65E7FF" font-family="'Courier New', monospace" font-size="18">agentvault run -- &lt;cmd&gt;</text>
+  <text x="430" y="552" fill="#F5862A" font-family="'Courier New', monospace" font-size="18">deny-by-default</text>
+  <text x="694" y="552" fill="#FFB957" font-family="'Courier New', monospace" font-size="18">risk scoring</text>
+  <text x="922" y="552" fill="#65E7FF" font-family="'Courier New', monospace" font-size="18">jsonl audit trail</text>
+</svg>

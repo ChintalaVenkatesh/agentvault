@@ -1,0 +1,88 @@
+{
+  "name": "default-readonly",
+  "global": {
+    "default_effect": "deny",
+    "max_args": 20,
+    "deny_shell_metacharacters": true
+  },
+  "approval": {
+    "risk_at_or_above": "high"
+  },
+  "commands": {
+    "cat": {
+      "effect": "allow",
+      "risk": "medium",
+      "allowed_paths": ["."],
+      "allowed_args": ["-n", "--number"],
+      "denied_args": ["*.env", "*/.env", "*id_rsa*", "*id_ed25519*", "*credentials*", "*secrets*"]
+    },
+    "grep": {
+      "effect": "allow",
+      "risk": "medium",
+      "allowed_paths": ["."],
+      "allowed_args": ["-n", "-i", "-R", "-r", "--line-number", "--ignore-case", "--recursive"],
+      "denied_args": ["*.env", "*/.env", "*id_rsa*", "*id_ed25519*", "*credentials*", "*secrets*"]
+    },
+    "head": {
+      "effect": "allow",
+      "risk": "low",
+      "allowed_paths": ["."],
+      "allowed_args": ["-n"],
+      "denied_args": ["*.env", "*/.env", "*id_rsa*", "*id_ed25519*", "*credentials*", "*secrets*"]
+    },
+    "ls": {
+      "effect": "allow",
+      "risk": "low",
+      "allowed_paths": ["."],
+      "allowed_args": ["-1", "-a", "-l", "-la", "-al", "-h"]
+    },
+    "pwd": {
+      "effect": "allow",
+      "risk": "low"
+    },
+    "tail": {
+      "effect": "allow",
+      "risk": "low",
+      "allowed_paths": ["."],
+      "allowed_args": ["-n"],
+      "denied_args": ["*.env", "*/.env", "*id_rsa*", "*id_ed25519*", "*credentials*", "*secrets*"]
+    },
+    "wc": {
+      "effect": "allow",
+      "risk": "low",
+      "allowed_paths": ["."],
+      "allowed_args": ["-l", "-w", "-c"]
+    },
+    "curl": {
+      "effect": "deny",
+      "risk": "high",
+      "reason": "network egress is disabled by the default policy"
+    },
+    "python": {
+      "effect": "deny",
+      "risk": "high",
+      "reason": "arbitrary interpreter execution is disabled by the default policy"
+    },
+    "python3": {
+      "effect": "deny",
+      "risk": "high",
+      "reason": "arbitrary interpreter execution is disabled by the default policy"
+    },
+    "rm": {
+      "effect": "deny",
+      "risk": "critical",
+      "reason": "destructive file operations are disabled by the default policy"
+    },
+    "sh": {
+      "effect": "deny",
+      "risk": "critical",
+      "reason": "shell execution is disabled by the default policy"
+    },
+    "bash": {
+      "effect": "deny",
+      "risk": "critical",
+      "reason": "shell execution is disabled by the default policy"
+    }
+  }
+}
+

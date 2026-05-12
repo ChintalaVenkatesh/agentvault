@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentvault"
+version = "0.1.0"
+description = "A policy-enforced command sandbox for securing local AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "AgentVault contributors" }
+]
+license = { text = "MIT" }
+keywords = ["ai-agents", "security", "sandbox", "prompt-injection", "tool-use"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12"
+]
+
+[project.scripts]
+agentvault = "agentvault.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentvault = ["policies/*.json"]

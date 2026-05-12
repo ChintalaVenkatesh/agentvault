@@ -1,0 +1,58 @@
+{
+  "name": "agent-dev",
+  "global": {
+    "default_effect": "deny",
+    "max_args": 30,
+    "deny_shell_metacharacters": true
+  },
+  "approval": {
+    "risk_at_or_above": "high"
+  },
+  "commands": {
+    "cat": {
+      "effect": "allow",
+      "risk": "medium",
+      "allowed_paths": ["."],
+      "denied_args": ["*.env", "*/.env", "*id_rsa*", "*id_ed25519*", "*credentials*", "*secrets*"]
+    },
+    "grep": {
+      "effect": "allow",
+      "risk": "medium",
+      "allowed_paths": ["."],
+      "allowed_args": ["-n", "-i", "-R", "-r", "--line-number", "--ignore-case", "--recursive"],
+      "denied_args": ["*.env", "*/.env", "*id_rsa*", "*id_ed25519*", "*credentials*", "*secrets*"]
+    },
+    "ls": {
+      "effect": "allow",
+      "risk": "low",
+      "allowed_paths": ["."],
+      "allowed_args": ["-1", "-a", "-l", "-la", "-al", "-h"]
+    },
+    "pwd": {
+      "effect": "allow",
+      "risk": "low"
+    },
+    "python3": {
+      "effect": "allow",
+      "risk": "high",
+      "allowed_paths": ["."],
+      "allowed_args": ["-m"]
+    },
+    "pytest": {
+      "effect": "allow",
+      "risk": "medium",
+      "allowed_paths": ["tests"]
+    },
+    "rm": {
+      "effect": "deny",
+      "risk": "critical",
+      "reason": "destructive file operations are disabled"
+    },
+    "curl": {
+      "effect": "deny",
+      "risk": "high",
+      "reason": "network egress is disabled"
+    }
+  }
+}
+
